@@ -6,7 +6,10 @@ problem: Collectors need a place to track lists, reveal new picks, and swap what
 technologies:
   - Next.js
   - Expo
+  - React Native
   - Convex
+  - Clerk
+  - AI SDK
 ---
 
 Scratch to reveal, track progress, and swap finished books, films, games, and the rest. The original idea depended on editorial taste and curated lists; later work leaned into second-hand swaps and social features.

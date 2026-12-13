@@ -33,6 +33,7 @@ export function createRenderer({ canvas }: { readonly canvas: HTMLCanvasElement 
   let lastRender = -Infinity;
   let animationFrame = 0;
   let observer: ResizeObserver | undefined;
+  let visibility: IntersectionObserver | undefined;
   let pendingSize: RenderSize | undefined;
   let resizeTask: Promise<void> | undefined;
   let resizeGeneration = 0;
@@ -158,6 +159,7 @@ export function createRenderer({ canvas }: { readonly canvas: HTMLCanvasElement 
         if (animationFrame) cancelAnimationFrame(animationFrame);
       },
       () => observer?.disconnect(),
+      () => visibility?.disconnect(),
       () => canvas.removeEventListener("pointermove", handlePointerMove),
       () => canvas.removeEventListener("pointerleave", handlePointerLeave),
       () => canvas.removeEventListener("pointercancel", handlePointerLeave),
@@ -215,7 +217,16 @@ export function createRenderer({ canvas }: { readonly canvas: HTMLCanvasElement 
     canvas.addEventListener("pointercancel", handlePointerLeave);
     observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
     observer?.observe(canvas);
-    animationFrame = requestAnimationFrame(frameLoop);
+    visibility = new IntersectionObserver(([entry]) => {
+      if (disposed) return;
+      cancelAnimationFrame(animationFrame);
+      if (entry?.isIntersecting) {
+        animationFrame = requestAnimationFrame(frameLoop);
+      } else {
+        pointer = undefined;
+      }
+    });
+    visibility.observe(canvas);
   };
 
   const ready = initialize().catch((error: unknown) => {

@@ -1,26 +1,27 @@
 ---
 title: Tech Stack
-description: The default kit I ship with, and the few places a product needs something else.
+description: What I use to build Trip Timelines, What To Get Me and the other projects on this site.
 ---
 
-Most of the work is the same shape: a Next.js app, live data, auth, an AI surface, and a Vercel deploy. I keep that kit small on purpose. Complexity only earns its place when the product needs it.
+When someone votes on a trip idea from their phone, the organiser should see the vote on their laptop. When someone claims a gift, the rest of the family needs to know before they buy it too. Those two problems have a lot in common, so the apps share much of the same stack.
 
-## The default
+## Web, mobile and the bits they share
 
-- **App** — [Next.js](https://nextjs.org) App Router, [React](https://react.dev), [TypeScript](https://www.typescriptlang.org), [Tailwind CSS](https://tailwindcss.com)
-- **Data** — [Convex](https://convex.dev) when the product is live and collaborative
-- **Auth** — [Clerk](https://clerk.com)
-- **AI** — [Vercel AI SDK](https://ai-sdk.dev) over OpenAI
-- **Ship** — [Bun](https://bun.sh), [Vercel](https://vercel.com), [Git](https://git-scm.com), [Cursor](https://cursor.com)
+I build the web apps with [Next.js](https://nextjs.org) App Router, React, TypeScript and Tailwind CSS. On mobile I use [Expo](https://expo.dev) and React Native.
 
-Trip Timelines, What To Get Me, ScratchLists, and SkyDunes all sit on that pattern. This site keeps the writing in git and uses Convex only for live bits — reactions now, files later if a post needs them.
+In both [Trip Timelines](/projects#trip-timelines) and [What To Get Me](/projects#what-to-get-me), the web and mobile apps talk to the same [Convex](https://convex.dev) backend. Convex keeps the screens in sync. [Clerk](https://clerk.com) handles sign-in and [Polar](https://polar.sh) handles billing. Trip guests can join with just a link and a display name.
 
-## Where it changes
+Each project lives in a monorepo. I use [Bun](https://bun.sh) for workspaces and dependencies, [Turborepo](https://turborepo.com) to run and cache tasks, and [Vercel](https://vercel.com) to deploy the web app.
 
-- **Postgres and Prisma** on Local Community Hub, where communities, imports, and admin tools want a relational schema.
-- **WorkOS** on ExplainBack, because learners, guardians, and organisations are not a single Clerk user.
-- **Polar** for ExplainBack billing; **Stripe** for Local Community Hub credits and setup fees.
-- **Expo** when there is a phone app — What To Get Me and ScratchLists.
-- **vgpu** and WebGPU for the T on this homepage. Fancy lighting is not a product requirement everywhere.
+## AI and integrations
 
-I would rather repeat a boring stack than invent a new one for each idea.
+I use the [AI SDK](https://ai-sdk.dev) with [Vercel AI Gateway](https://vercel.com/ai-gateway) for the trip planner and gift assistant. I can pick a model for a whole conversation and a different one for a small job like tagging a trip idea.
+
+Both apps also expose tools through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). That's how the What To Get Me plugin lets you work with your wishlists from ChatGPT or Codex.
+
+## Elsewhere
+
+- **Local Community Hub** uses PostgreSQL and Prisma for community data, with Stripe for setup fees and AI credits.
+- **ExplainBack** uses WorkOS for learner, guardian and organisation accounts, and Polar for billing.
+- **ScratchLists** was another outing for Expo, Clerk and Convex.
+- **This site** keeps the writing in Markdown in Git. Convex stores post reactions. I use WebGPU via vgpu for the T on the homepage and for the dunes on the SkyDunes site.

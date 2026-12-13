@@ -15,7 +15,7 @@ export function Navbar() {
           Carmichael
           <span className="text-emerald-400 italic">t.</span>
         </Link>
-        <ul className="flex items-center gap-4 text-sm text-zinc-400 sm:gap-6">
+        <ul className="flex items-center gap-2 text-sm text-zinc-400 min-[360px]:gap-4 sm:gap-6">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="transition-colors hover:text-zinc-100">
