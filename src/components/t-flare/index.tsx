@@ -31,7 +31,7 @@ export function TFlare() {
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-black">
-      <canvas ref={canvasRef} className="block h-full w-full touch-none" aria-hidden="true" />
+      <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
     </div>
   );
 }

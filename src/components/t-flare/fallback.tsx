@@ -6,18 +6,32 @@ export function TFlareFallback() {
       <div className="absolute inset-0 flex items-center justify-center">
         <svg
           aria-hidden="true"
-          className="h-[min(72vw,68vh)] w-auto"
-          viewBox="-48 -88 514 624"
+          className="h-[90%] max-w-full w-auto"
+          viewBox="-24 -44 514 624"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <linearGradient id="fallback-crossbar" x1="24.5" y1="52.5" x2="441.5" y2="52.5">
+            <linearGradient
+              id="fallback-crossbar"
+              gradientUnits="userSpaceOnUse"
+              x1="24.5"
+              y1="52.5"
+              x2="441.5"
+              y2="52.5"
+            >
               <stop stopColor="#EDEDED" />
               <stop offset="0.7" stopColor="#EDEDED" />
               <stop offset="1" stopColor="#EDEDED" stopOpacity="0.35" />
             </linearGradient>
-            <linearGradient id="fallback-stem" x1="233" y1="12.5" x2="233" y2="523.5">
+            <linearGradient
+              id="fallback-stem"
+              gradientUnits="userSpaceOnUse"
+              x1="233"
+              y1="12.5"
+              x2="233"
+              y2="523.5"
+            >
               <stop stopColor="#EDEDED" />
               <stop offset="0.35" stopColor="#EDEDED" />
               <stop offset="1" stopColor="#EDEDED" stopOpacity="0.15" />

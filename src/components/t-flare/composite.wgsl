@@ -67,9 +67,13 @@ fn resolveDarkColor(radiance: vec3f) -> vec3f {
   radiance += vec3f(scene) * params.logoOpacity * 0.22;
   radiance += mix(vec3f(1.0), params.flareColor, 0.5) * spot * params.rimIntensity;
   radiance += params.flareColor * spot * 0.4 * params.rimIntensity;
-  radiance += params.flareColor * scatterSignal;
+  // Split the moving light into a mint core and cooler outer rays.
+  let spread = smoothstep(0.08, 0.65, length(haloDelta));
+  let rayTint = mix(vec3f(0.22, 1.0, 0.72), params.flareColor, spread);
+  radiance += rayTint * scatterSignal;
+  radiance += rayTint * halo * (0.045 + 0.28 * scene);
 
-  let radialMask = smoothstep(1.35, 0.25, length((uv - params.logoCenter) * params.aspect));
+  let radialMask = 1.0 - smoothstep(0.25, 1.35, length((uv - params.logoCenter) * params.aspect));
   let color = resolveDarkColor(radiance * radialMask);
   let beamSignal = scatterSignal * radialMask;
   let verticalFadeWidth = max(params.verticalEdgeFade, 0.0001);
